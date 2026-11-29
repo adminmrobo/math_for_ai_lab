@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "math_for_ai_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math for AI — hands-on practice room</title>
+<meta name="description" content="A simulator where you decide for yourself using the math learned in three sites: a defect-inspection factory, a call center, and an advertising budget analysis.">
+<meta property="og:type" content="article"><meta property="og:title" content="Math for AI — hands-on practice room"><meta property="og:description" content="A simulator where you decide for yourself using the math learned in three sites: a defect-inspection factory, a call center, and an advertising budget analysis.">
+<meta property="og:image" content="https://adminmrobo.github.io/math_for_ai_lab/assets/og/og_part3.jpg"><meta property="og:url" content="https://adminmrobo.github.io/math_for_ai_lab/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Math for AI — hands-on practice room">
+<meta name="dc.title" content="Math for AI — hands-on practice room">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Artificial Intelligence Math, Part 1 — Holding Numbers, Solving in One Go">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="../index.html">Math for <i>AI</i></a><div class="links"><a href="../index.html">Part 1</a><a href="../part2.html">Part 2</a><a href="../part3.html">Part 3</a><a href="#factory">Factory</a><a href="#callcenter">Call center</a><a href="#ads">Ads</a></div></div></nav>
+<header class="hero"><div class="wrap"><span class="kicker">Last chapter · Hands-on practice room</span><h1>Beyond the fish shop — the hands-on practice room</h1>
+<p class="lead">Test the math from Chapters 1–15 in other real-world settings. Green is <b>Field conditions</b>, blue is <b>My decision</b>.</p>
+<p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-11-22 · v1.0</p>
+<div class="ptabs"><button type="button" data-tab="factory">🏭 Defect inspection plant</button><button type="button" data-tab="callcenter">☎️ Call center</button><button type="button" data-tab="ads">📺 Ad budget analysis</button></div></div></header>
+<section class="scene" id="factory"><div class="wrap"><h2>Defect inspection plant — where's the threshold?</h2><figure style="margin:12px auto;max-width:760px" data-img="practice_factory"><img src="../assets/scenes/practice_factory.webp" alt="Practice lab scene — Defect inspection plant — where's the threshold?" width="1200" height="800" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)"></figure>
+<div class="situ">A parts factory's inspection machine gives each part a score. If the score is at or above the threshold, it raises an alarm and a person checks it again. It inspects 10,000 parts a day. Missing a defect costs 50,000 won per part (returns and compensation), and a false alarm on a good part costs 5,000 won per part (re-inspection labor).</div>
+<div class="panel dash" data-dash="pr_factory"><div class="ph"><b>Scene · 🏭 Defect inspection plant</b><small>Illustrative model · sample values</small></div>
+<ol class="missions"><li data-m="0"><span class="lv">Mission 1</span>Find the threshold with the lowest daily loss (within 2% of the minimum).</li><li data-m="1"><span class="lv">Mission 2 · Trap check</span>Move to the threshold with the highest accuracy and confirm that the loss is actually larger.</li><li data-m="2"><span class="lv">Mission 3 · Change the conditions</span>Change the defect rate by at least 1 percentage point, then find the threshold with the lowest loss again.</li></ol>
+<div class="ctrl ctrlset"><div class="env"><b>Field conditions</b><label>Defect rate % <input type="range" name="prev" min="0.5" max="10" step="0.5" value="2"></label></div><div class="dec"><b>My decision</b><label>Threshold <input type="range" name="thr" min="-1" max="5" step="0.05" value="1"></label></div></div>
+<div class="score"></div>
+<div class="graphs"><div><p class="hint" style="margin:2px 6px">Inspection score distribution — good parts and defective parts</p><div class="stampwrap"><div class="g1"></div><span class="stamp">Illustrative model</span></div></div><div><p class="hint" style="margin:2px 6px">Daily loss by threshold</p><div class="stampwrap"><div class="g2"></div><span class="stamp">Sample values</span></div></div></div>
+<div id="pp-factory" data-panel="factory"></div>
+<div class="talk ptalk"></div>
+<div class="readout" aria-live="polite" hidden></div>
+<div class="judge" data-m0="주판봇: 채점 대기 중!" data-m1="주판봇: 손실 최소 자리 발견! 별 하나." data-m2="주판봇: 정확도 최고가 정답이 아니었어요… 별 둘." data-m3="주판봇: 조건이 바뀌어도 다시 찾았어요! 별 셋!"><img src="../assets/chars/jupanbot_e09.webp" alt="AbaBot" data-who="jupanbot" width="40" height="40"><span class="st">☆☆☆</span><span class="msg">AbaBot: Waiting to grade!</span></div>
+</div>
+<p class="muted">Review where you learned this: <a href="../part2.html#c10">Ch. 10 Bayes</a> · <a href="../part2.html#c12">Ch. 12 Information theory</a> · <a href="../part2.html#c11">Ch. 11 Probability distributions</a></p></div></section>
+<section class="scene" id="callcenter"><div class="wrap"><h2>Call center — how many agents should we staff?</h2><figure style="margin:12px auto;max-width:760px" data-img="practice_callcenter"><img src="../assets/scenes/practice_callcenter.webp" alt="Practice lab scene — Call center — how many agents should we staff?" width="1200" height="800" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)"></figure>
+<div class="situ">Assume the number of calls arriving in an hour follows a Poisson distribution with mean λ. One agent handles 3 calls an hour. An agent costs 20,000 KRW per hour; each unanswered call costs 15,000 KRW (a customer who leaves).</div>
+<div class="panel dash" data-dash="pr_callcenter"><div class="ph"><b>Scene · ☎️ Call center</b><small>Illustrative model · sample values</small></div>
+<ol class="missions"><li data-m="0"><span class="lv">Mission 1</span>Find the number of agents with the lowest hourly cost.</li><li data-m="1"><span class="lv">Mission 2 · Spot the trap</span>Staff only ÷ 3 agents, then check that the probability of answering every call is under 85%.</li><li data-m="2"><span class="lv">Mission 3 · Change the conditions</span>Change the average call volume λ by 3 or more, then find the number of agents with the lowest cost again.</li></ol>
+<div class="ctrl ctrlset"><div class="env"><b>Field conditions</b><label>Average call volume λ <input type="range" name="lam" min="2" max="30" step="1" value="12"></label></div><div class="dec"><b>My decision</b><label>Number of agents <input type="range" name="agents" min="1" max="15" step="1" value="2"></label></div></div>
+<div class="score"></div>
+<div class="graphs"><div><p class="hint" style="margin:2px 6px">Hourly call-count distribution and handling capacity</p><div class="stampwrap"><div class="g1"></div><span class="stamp">Illustrative model</span></div></div><div><p class="hint" style="margin:2px 6px">Hourly cost by number of agents</p><div class="stampwrap"><div class="g2"></div><span class="stamp">Sample values</span></div></div></div>
+<div id="pp-callcenter" data-panel="callcenter"></div>
+<div class="talk ptalk"></div>
+<div class="readout" aria-live="polite" hidden></div>
+<div class="judge" data-m0="주판봇: 채점 대기 중!" data-m1="주판봇: 최소 비용 인원 발견! 별 하나." data-m2="주판봇: 평균만 보면 넘치는군요… 별 둘." data-m3="주판봇: 수요가 바뀌어도 OK! 별 셋!"><img src="../assets/chars/jupanbot_e09.webp" alt="AbaBot" data-who="jupanbot" width="40" height="40"><span class="st">☆☆☆</span><span class="msg">AbaBot: Waiting to grade!</span></div>
+</div>
+<p class="muted">Review where you learned this: <a href="../part2.html#c11">Ch. 11 Probability distributions (Poisson)</a> · <a href="../part2.html#c09">Ch. 9 Probability</a> · <a href="../part2.html#c06">Ch. 6 Statistics</a></p></div></section>
+<section class="scene" id="ads"><div class="wrap"><h2>Ad budget analysis — overlapping channels and ridge</h2><figure style="margin:12px auto;max-width:760px" data-img="practice_ads"><img src="../assets/scenes/practice_ads.webp" alt="Practice lab scene — Ad budget analysis — overlapping channels and ridge" width="1200" height="800" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)"></figure>
+<div class="situ">A company recorded TV ad spend, online ad spend, and sales over 40 weeks (sample values; the first 25 weeks are for training, the last 15 for validation). The true effects were set to TV 3 and online 2. We look at how the regression wobbles depending on how much the two channels' spend moves together (overlap).</div>
+<div class="panel dash" data-dash="pr_ads"><div class="ph"><b>Scene · 📺 Ad budget analysis</b><small>Illustrative model · sample values</small></div>
+<ol class="missions"><li data-m="0"><span class="lv">Mission 1</span>Find the λ (greater than 0) with the lowest validation error (within 1% of the minimum).</li><li data-m="1"><span class="lv">Mission 2 · Trap check</span>At an overlap of 0.95 or more and λ = 0, confirm that the coefficients stray more than 1 from the true values.</li><li data-m="2"><span class="lv">Mission 3 · Change the conditions</span>Lower the overlap to 0.5 or below, then find the λ with the lowest validation error again.</li></ol>
+<div class="ctrl ctrlset"><div class="env"><b>Field conditions</b><label>Overlap of the two channels (correlation) <input type="range" name="rho" min="0" max="0.99" step="0.01" value="0.97"></label></div><div class="dec"><b>My decision</b><label>λ (ridge) <input type="range" name="lam" min="0" max="40" step="0.5" value="0"></label></div></div>
+<div class="score"></div>
+<div class="graphs"><div><p class="hint" style="margin:2px 6px">Coefficients by λ (dashed = true values)</p><div class="stampwrap"><div class="g1"></div><span class="stamp">Illustrative model</span></div></div><div><p class="hint" style="margin:2px 6px">Validation error by λ</p><div class="stampwrap"><div class="g2"></div><span class="stamp">Sample values</span></div></div></div>
+<div id="pp-ads" data-panel="ads"></div>
+<div class="talk ptalk"></div>
+<div class="readout" aria-live="polite" hidden></div>
+<div class="judge" data-m0="주판봇: 채점 대기 중!" data-m1="주판봇: 검증 오차 최소! 별 하나." data-m2="주판봇: 학습 오차만 보면 안 되는군요… 별 둘." data-m3="주판봇: 겹침이 줄면 λ도 달라지네요! 별 셋!"><img src="../assets/chars/jupanbot_e09.webp" alt="AbaBot" data-who="jupanbot" width="40" height="40"><span class="st">☆☆☆</span><span class="msg">AbaBot: Waiting to grade!</span></div>
+</div>
+<p class="muted">Review where you learned this: <a href="../index.html#c05">Ch. 5 Linear systems · ridge</a> · <a href="../part2.html#c07">Ch. 7 Correlation</a> · <a href="../part3.html#c15">Ch. 15 Regularization</a></p></div></section>
+<section><div class="wrap"><div class="solve"><h4>The question all three settings ask</h4>
+<p>All three settings decide not with "one most likely number" but by including <b>spread and the values of mistakes</b>. The plant sets its threshold by cost rather than accuracy (Ch. 10), the call center staffs for the tail of the distribution rather than the average (Ch. 11), and the ad analysis picks λ by validation error rather than training error (Ch. 5, 7, 15). The principle from the fish shop (<a href="../part3.html#c16">Ch. 16</a>), "grade on validation data," is present in all three.</p>
+<p class="hint">Limits of the model: all three settings are simplified for explanation, and the numbers are sample values. Real costs, distributions, and effects must be re-estimated from field data. This is not business or investment advice.</p></div>
+<div class="next"><a href="../part3.html#c16">← Ch. 16 Fish shop</a><a href="../index.html">Back to Part 1 home</a></div></div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">This page gathers the concepts, methods, biological parallels, claims, and open questions in one place. Search, click an item to see its neighbors, and use "Go to explanation" to return to the main text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with sources as a file. Use it with Zotero (BibTeX, RIS), Protégé (Turtle), Neo4j or Gephi (CSV), or to merge several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice__index", "nodes": [{"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "practice__index", "anchor": "#factory", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.", "en": "A number showing how far the drawn picture differs from the correct answer. On this page it is the mean of squared pixel differences."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "practice__index", "anchor": "#callcenter", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "en": "The sum of all values divided by their count. It shows the center of the data."}}, {"id": "lab:concept/dispersion", "type": "Concept", "label": {"ko": "흩어짐(분산·표준편차)", "en": "dispersion (variance, standard deviation)"}, "page": "practice__index", "anchor": "#pp-ads", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값들이 평균 주위에 얼마나 퍼져 있는지를 나타내는 정도. 분산은 편차 제곱의 평균, 표준편차는 그 제곱근.", "en": "How far the values spread around the mean. Variance is the mean of squared deviations, and standard deviation is its square root."}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy"}, "page": "practice__index", "anchor": "#factory", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "en": "The proportion correct. Easy to be fooled by on imbalanced data."}}, {"id": "lab:concept/distributions", "type": "Concept", "label": {"ko": "확률분포(정규·포아송·지수·균등·이항)", "en": "Probability distributions"}, "page": "practice__index", "anchor": "#pp-factory", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["dl", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터 모양의 이름표. 확률 = 넓이", "en": "Labels for data shapes. Probability = area"}}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "practice__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "practice__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distribution-family-map", "type": "Topic", "label": {"ko": "분포 사이의 관계", "en": "Relationships among distributions"}, "page": "practice__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#factory", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#callcenter", "confidence": "medium"}, {"s": "lab:concept/dispersion", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#pp-ads", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#factory", "confidence": "medium"}, {"s": "lab:concept/distributions", "p": "lab:broader", "o": "lab:topic/distribution-family-map", "anchor": "#pp-factory", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:partOf", "o": "lab:concept/dispersion", "anchor": "#callcenter", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"인공지능을 위한 수학 — 실전 연습장","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"인공지능을 위한 수학 1부 — 숫자로 담고, 한 번에 풀기","schema:about":[{"@id":"lab:concept/loss"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/dispersion"},{"@id":"lab:metric/accuracy"},{"@id":"lab:concept/distributions"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#factory","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#callcenter","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:partOf":[{"@id":"lab:concept/dispersion"}]},{"@id":"lab:concept/dispersion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"흩어짐(분산·표준편차)","@language":"ko"},{"@value":"dispersion (variance, standard deviation)","@language":"en"}],"skos:definition":[{"@value":"값들이 평균 주위에 얼마나 퍼져 있는지를 나타내는 정도. 분산은 편차 제곱의 평균, 표준편차는 그 제곱근.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#pp-ads","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#factory","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/distributions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률분포(정규·포아송·지수·균등·이항)","@language":"ko"},{"@value":"Probability distributions","@language":"en"}],"skos:definition":[{"@value":"데이터 모양의 이름표. 확률 = 넓이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#pp-factory","lab:broader":[{"@id":"lab:topic/distribution-family-map"}],"skos:broader":[{"@id":"lab:topic/distribution-family-map"}]},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/distribution-family-map","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분포 사이의 관계","@language":"ko"},{"@value":"Relationships among distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Math for AI — hands-on practice room", "number": "01", "series": "Artificial Intelligence Math, Part 1 — Holding Numbers, Solving in One Go", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/loss", "lab:concept/mean", "lab:concept/dispersion", "lab:metric/accuracy", "lab:concept/distributions"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/math_for_ai_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Mathematics for Artificial Intelligence — Practice Workbook. Mathematics for Artificial Intelligence Part 1 — Packing Numbers, Solving at Once, v1.1.", "title_ko": "인공지능을 위한 수학 — 실전 연습장", "series_ko": "인공지능을 위한 수학 1부 — 숫자로 담고, 한 번에 풀기", "suggestedCitation_ko": "안상선 (2026). 인공지능을 위한 수학 — 실전 연습장. 인공지능을 위한 수학 1부 — 숫자로 담고, 한 번에 풀기, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p>All numbers are illustrative sample values. Character names, settings, and illustrations may not be used without permission from the copyright holder, Ahn Sangsun. Character illustrations: fruitfly-lab-expressions.</p>
+<p>Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-11-22 · v1.0 · <a href="https://github.com/adminmrobo/math_for_ai_lab">Repository</a></p></div></footer>
+<script>
+(function(){
+/* 인공지능을 위한 수학 — 공통 도구(그림·끌기·미션·별). 유클리드 공간 해설의 도구를 이어 씀 */
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+var C={teal:'#0f8f84',orange:'#e8731a',navy:'#1e2f6e',blue:'#2458d6',green:'#13733a',red:'#c9302c',grid:'#e3e8ee',axis:'#1e2f6e',muted:'#5b6874'};
+function el(tag,a,parent){var e=document.createElementNS(NS,tag);for(var k in a){if(a[k]!=null)e.setAttribute(k,a[k]);}if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,a){a=a||{};var t=el('text',Object.assign({x:x,y:y,'font-size':a.size||14,fill:a.fill||C.navy,'font-family':a.font||'"Cambria Math","Times New Roman",serif','font-style':a.italic===false?'normal':'italic','text-anchor':a.anchor||'start','font-weight':a.weight||'normal'},{}),parent);t.textContent=s;return t;}
+function ktxt(parent,x,y,s,a){a=a||{};a.font='"IBM Plex Sans KR","Malgun Gothic","Noto Sans KR",sans-serif';a.italic=false;return txt(parent,x,y,s,a);}
+function r2(v){return Math.round(v*100)/100;}
+function r1(v){return Math.round(v*10)/10;}
+function fmt(v,d){d=d==null?2:d;var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(s.indexOf('.')>=0)s=s.replace(/\.?0+$/,'');if(s==='-0')s='0';return s;}
+function num(v){return v<0?'−'+fmt(-v):fmt(v);}
+function svgOf(host,W,H){host.innerHTML='';var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Experiment panel figure: '+(function(){var n=host.closest&&host.closest('.panel')&&host.closest('.panel').querySelector('.ph small');return n?n.textContent:'';})()},host);var d=el('defs',{},s);
+  ['teal','orange','navy','blue','green','red'].forEach(function(c){var m=el('marker',{id:'ah-'+c+'-'+host.id,viewBox:'0 0 10 10',refX:8.5,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},d);el('path',{d:'M0,0 L10,5 L0,10 z',fill:C[c]},m);});
+  s._id=host.id;return s;}
+function arrow(s,x1,y1,x2,y2,c,w){return el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:C[c],'stroke-width':w||3,'marker-end':'url(#ah-'+c+'-'+s._id+')'},s);}
+function dash(s,x1,y1,x2,y2,c){return el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:C[c]||c,'stroke-width':1.6,'stroke-dasharray':'5 4'},s);}
+/* 좌표평면 */
+function plane(s,o){var W=o.W,H=o.H,p=o.pad||36;var sx=(W-2*p)/(o.x1-o.x0),sy=(H-2*p)/(o.y1-o.y0);
+  if(o.equal){var k=Math.min(sx,sy);sx=sy=k;}
+  var ox=p-o.x0*sx,oy=H-p+o.y0*sy;s._sx=sx;
+  var P={X:function(x){return ox+x*sx;},Y:function(y){return oy-y*sy;},inv:function(px,py){return[(px-ox)/sx,(oy-py)/sy];},sx:sx,sy:sy};
+  var g=el('g',{},s);var st=o.step||1;
+  if(o.grid!==false){for(var x=Math.ceil(o.x0/st)*st;x<=o.x1+1e-9;x+=st)el('line',{x1:P.X(x),y1:P.Y(o.y0),x2:P.X(x),y2:P.Y(o.y1),stroke:C.grid},g);
+  for(var y=Math.ceil(o.y0/st)*st;y<=o.y1+1e-9;y+=st)el('line',{x1:P.X(o.x0),y1:P.Y(y),x2:P.X(o.x1),y2:P.Y(y),stroke:C.grid},g);}
+  var ax0=Math.max(o.x0,Math.min(0,o.x1)),ay0=Math.max(o.y0,Math.min(0,o.y1));
+  if(o.ax!==undefined)ax0=o.ax;if(o.ay!==undefined)ay0=o.ay;
+  el('line',{x1:P.X(o.x0),y1:P.Y(ay0),x2:P.X(o.x1)+14,y2:P.Y(ay0),stroke:C.axis,'stroke-width':2,'marker-end':'url(#ah-navy-'+s._id+')'},g);
+  el('line',{x1:P.X(ax0),y1:P.Y(o.y0),x2:P.X(ax0),y2:P.Y(o.y1)-14,stroke:C.axis,'stroke-width':2,'marker-end':'url(#ah-navy-'+s._id+')'},g);
+  if(/[^\x00-\x7f]/.test((o.xl||'')+(o.yl||''))){ktxt(g,P.X(o.x1)+14,P.Y(ay0)-12,o.xl,{size:13,anchor:'end'});ktxt(g,P.X(ax0)+12,P.Y(o.y1)-2,o.yl,{size:13});}else{txt(g,P.X(o.x1)+10,P.Y(ay0)+20,o.xl||'x',{size:16});txt(g,P.X(ax0)-22,P.Y(o.y1)-8,o.yl||'y',{size:16});}
+  var ls=o.label||st;
+  if(o.ticks!==false){for(var a=Math.ceil(o.x0/ls)*ls;a<=o.x1+1e-9;a+=ls){if(Math.abs(a-ax0)<1e-9&&!o.zeroX)continue;txt(g,P.X(a),P.Y(ay0)+18,fmt(a),{size:12.5,anchor:'middle',italic:false,fill:C.muted});}
+  for(var b=Math.ceil(o.y0/ls)*ls;b<=o.y1+1e-9;b+=ls){if(Math.abs(b-ay0)<1e-9)continue;txt(g,P.X(ax0)-8,P.Y(b)+4,fmt(b),{size:12.5,anchor:'end',italic:false,fill:C.muted});}
+  if(o.x0<=0&&o.y0<=0)txt(g,P.X(0)-14,P.Y(0)+18,'0',{size:12.5,italic:false,fill:C.muted});}
+  return P;}
+/* 끌기 */
+function drag(s,node,onMove){var on=false;var host=s.parentNode;var idx=s.querySelectorAll('g.drag').length;
+  node.setAttribute('tabindex','0');node.setAttribute('role','slider');node.setAttribute('aria-label','Drag the point (you can also move it with the arrow keys)');
+  node.addEventListener('keydown',function(e){var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();
+    var c=node.querySelector('circle');var st=(s._sx||24)*(+(host.dataset.ksnap||1));host.dataset.kf=idx;onMove(+c.getAttribute('cx')+k[0]*st,+c.getAttribute('cy')+k[1]*st);});
+  function pt(e){var m=s.getScreenCTM().inverse();var q=s.createSVGPoint();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(m);return q;}
+  node.classList.add('drag');
+  node.addEventListener('pointerdown',function(e){on=true;node.setPointerCapture(e.pointerId);e.preventDefault();});
+  node.addEventListener('pointermove',function(e){if(!on)return;var q=pt(e);onMove(q.x,q.y);});
+  node.addEventListener('pointerup',function(){on=false;});node.addEventListener('pointercancel',function(){on=false;});
+  if(host.dataset.kf!=null&&+host.dataset.kf===idx)node.focus({preventScroll:true});}
+function handle(s,x,y,c,label){var g=el('g',{},s);el('circle',{cx:x,cy:y,r:16,fill:C[c],'fill-opacity':.14},g);el('circle',{cx:x,cy:y,r:8,fill:C[c],stroke:'#fff','stroke-width':2},g);return g;}
+function dot(s,x,y,c,r){return el('circle',{cx:x,cy:y,r:r||6,fill:C[c]||c,stroke:'#fff','stroke-width':1.5},s);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function snap(v,st){return Math.round(v/st)*st;}
+function panelOf(host){return host.closest('.panel')||host.parentNode;}
+function readout(host){return panelOf(host).querySelector('.readout');}
+function rightMark(s,x,y,ux,uy,vx,vy,k){k=k||10;el('path',{d:'M'+(x+ux*k)+','+(y+uy*k)+' L'+(x+ux*k+vx*k)+','+(y+uy*k+vy*k)+' L'+(x+vx*k)+','+(y+vy*k),fill:'none',stroke:C.orange,'stroke-width':1.5},s);}
+var P={};
+var DUELCALC={};
+var DATA={"perch": [[15.2, 4.2, 33.0], [16.3, 4.3, 48.0], [19.6, 4.4, 77.0], [21.2, 5.5, 87.0], [21.5, 5.8, 98.0], [22.4, 6.1, 114.0], [23.1, 5.7, 119.0], [23.7, 6.2, 136.0], [23.8, 6.1, 132.0], [27.9, 7.2, 221.0], [28.6, 8.1, 249.0], [29.6, 7.7, 244.0], [31.1, 8.4, 298.0], [32.8, 9.2, 336.0], [33.0, 8.7, 355.0], [33.1, 8.9, 330.0], [37.5, 10.2, 499.0], [38.0, 10.3, 531.0], [38.1, 9.9, 571.0], [38.8, 10.5, 612.0], [40.3, 11.4, 590.0], [41.0, 10.5, 643.0], [43.7, 12.1, 850.0], [43.9, 11.9, 730.0]], "bream": [[35.9, 367.0], [28.0, 223.0], [38.7, 412.0], [40.2, 415.0], [39.6, 471.0], [34.5, 382.0], [28.2, 270.0], [28.9, 307.0], [39.9, 415.0], [34.3, 395.0], [28.7, 277.0], [39.3, 444.0]], "smelt": [[11.5, 10.1], [9.7, 8.4], [10.2, 8.0], [14.8, 13.5], [13.1, 12.8], [11.9, 11.1], [12.4, 9.3], [14.3, 13.0], [11.4, 9.7], [12.7, 9.7]], "cust": [2, 0, 2, 3, 3, 6, 4, 3, 1, 3, 2, 0, 2, 3, 4, 0, 3, 1, 0, 2, 2, 2, 2, 0, 4, 4, 3, 1, 5, 4, 4, 3, 2, 3, 1, 1, 2, 3, 3, 1, 3, 3, 0, 6, 2, 3, 3, 5, 2, 1, 5, 3, 3, 5, 6, 2, 4, 4, 3, 1], "gaps": [34.0, 1.3, 27.7, 31.6, 4.7, 29.6, 15.5, 24.9, 45.5, 3.4, 2.5, 45.2, 5.5, 13.8, 56.3, 22.0, 100.6, 1.2, 1.9, 8.5, 21.4, 1.7, 0.6, 7.2, 8.9, 40.1, 7.4, 0.2, 2.8, 6.7, 19.8, 22.3, 33.3, 15.7, 67.8, 6.1, 3.2, 14.2, 7.6, 33.3, 1.9, 16.5, 54.8, 12.8, 9.6, 4.7, 64.4, 16.7, 51.2, 44.9, 41.5, 2.3, 3.6, 27.1, 7.0, 5.6, 24.0, 13.6, 7.7, 8.0], "bday": [7, 14, 8, 5, 7, 27, 20, 14, 16, 10, 16, 5, 2, 17, 16, 12, 13, 4, 24, 1, 14, 11, 22, 17]};
+function mean(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length;}
+function sd(a){var m=mean(a),s=0;for(var i=0;i<a.length;i++)s+=(a[i]-m)*(a[i]-m);return Math.sqrt(s/a.length);}
+function median(a){var b=a.slice().sort(function(x,y){return x-y;}),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;}
+function quart(a,q){var b=a.slice().sort(function(x,y){return x-y;}),n=b.length,pos=(n-1)*q,lo=Math.floor(pos),hi=Math.ceil(pos);return b[lo]+(b[hi]-b[lo])*(pos-lo);}
+function corr(x,y){var mx=mean(x),my=mean(y),a=0,b=0,c=0;for(var i=0;i<x.length;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)*(x[i]-mx);c+=(y[i]-my)*(y[i]-my);}return a/Math.sqrt(b*c);}
+function cov(x,y){var mx=mean(x),my=mean(y),a=0;for(var i=0;i<x.length;i++)a+=(x[i]-mx)*(y[i]-my);return a/x.length;}
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function ctrlOf(host){return panelOf(host).querySelector('.ctrl');}
+function q$(host,sel){return panelOf(host).querySelector(sel);}
+function live(host,html){var r=readout(host);if(r)r.innerHTML=html;}
+/* ===== 미션과 별 ===== */
+var SKEY='mfa_lab_stars_v1';
+function loadStars(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}');}catch(e){return {};}}
+function saveStars(o){try{localStorage.setItem(SKEY,JSON.stringify(o));}catch(e){}}
+function mission(host,i){var pn=host.closest('.panel');if(!pn)return;var li=pn.querySelector('.missions li[data-m="'+i+'"]');if(!li||li.classList.contains('done'))return;
+  li.classList.add('done');var key=pn.getAttribute('data-dash');var all=loadStars();var a=all[key]||[0,0,0];a[i]=1;all[key]=a;saveStars(all);judge(pn);}
+function judge(pn){var n=pn.querySelectorAll('.missions li.done').length;var j=pn.querySelector('.judge');if(!j)return;
+  j.querySelector('.st').textContent='★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);
+  var msg=j.getAttribute('data-m'+n);if(msg)j.querySelector('.msg').textContent=msg;
+  if(n>=2){var ms=pn.querySelector('.missions');if(ms)ms.classList.add('showhard');}
+  if(n>=1){var sec=pn.closest('section');var nx=sec&&sec.querySelector('.next a.go');if(nx)nx.classList.add('lit');}}
+function restoreStars(){var all=loadStars();document.querySelectorAll('.panel[data-dash]').forEach(function(pn){var a=all[pn.getAttribute('data-dash')];if(!a)return;
+  a.forEach(function(v,i){if(v){var li=pn.querySelector('.missions li[data-m="'+i+'"]');if(li){li.classList.add('done');li.title='Missions completed earlier';}}});judge(pn);});}
+
+/* ===== 실전 연습장 — 사업장 3곳 ===== */
+function ncdf(x){var t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p;}
+function lfact(k){var s=0;for(var i=2;i<=k;i++)s+=Math.log(i);return s;}
+function nPdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);}
+function gauss(R){var u=Math.max(R(),1e-12),v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function lineChart(host,o){var W=560,H=260,pad=44;var s=svgOf(host,W,H);var x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1;
+  function X(v){return pad+(v-x0)/(x1-x0)*(W-pad-14);}function Y(v){return H-30-(v-y0)/(y1-y0||1)*(H-50);}
+  el('line',{x1:pad,y1:H-30,x2:W-10,y2:H-30,stroke:C.navy,'stroke-width':1.5},s);el('line',{x1:pad,y1:H-30,x2:pad,y2:14,stroke:C.navy,'stroke-width':1.5},s);
+  ktxt(s,W-10,H-8,o.xl,{size:12,anchor:'end',fill:C.muted});ktxt(s,pad+4,14,o.yl,{size:12,fill:C.muted});
+  (o.ticks||[]).forEach(function(t){txt(s,X(t),H-16,fmt(t,2),{size:11,anchor:'middle',italic:false,fill:C.muted});});
+  (o.series||[]).forEach(function(se){var d='';se.xs.forEach(function(x,i){var y=clamp(se.ys[i],y0,y1);d+=(i?'L':'M')+X(x)+','+Y(y);});el('path',{d:d,fill:'none',stroke:se.c,'stroke-width':2.5,'stroke-dasharray':se.dash||''},s);if(se.label)ktxt(s,X(se.xs[se.xs.length-1])-4,Y(clamp(se.ys[se.ys.length-1],y0,y1))-6,se.label,{size:12,anchor:'end',fill:se.c});});
+  (o.bars||[]).forEach(function(b){var bw=(W-pad-14)/(x1-x0)*0.8;el('rect',{x:X(b[0])-bw/2,y:Y(b[1]),width:bw,height:Y(y0)-Y(b[1]),fill:b[2]||'#cfe9e5',stroke:C.teal},s);});
+  (o.vlines||[]).forEach(function(v){el('line',{x1:X(v[0]),y1:14,x2:X(v[0]),y2:H-30,stroke:v[1],'stroke-width':2,'stroke-dasharray':v[2]||''},s);ktxt(s,X(v[0])+4,26+(v[4]||0),v[3],{size:12,fill:v[1]});});
+  (o.dots||[]).forEach(function(d){dot(s,X(d[0]),Y(clamp(d[1],y0,y1)),d[2],6);});return s;}
+function board(host,items){var b=panelOf(host).querySelector('.score');b.innerHTML=items.map(function(it){return '<div class="sc '+(it[2]?'good':'bad')+'"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>';}).join('');}
+function says(host,lines){var t=panelOf(host).querySelector('.ptalk');t.innerHTML=lines.map(function(l){return '<div class="line"><img src="../assets/chars/'+l[0]+'_'+l[1]+'.webp" alt="" aria-hidden="true" data-who="'+l[0]+'" width="44" height="44"><div class="bub"><b style="color:var(--c-'+({doctor:'doc',haru:'asst',fruitfly:'fly',jupanbot:'robo'})[l[0]]+')">'+({doctor:'Doctor',haru:'Assistant Haru',fruitfly:'Fruit Fly Researcher',jupanbot:'AbaBot'})[l[0]]+'</b>'+l[2]+'</div></div>';}).join('');}
+function won(v){return fmt(Math.round(v/1000)*1000/10000,1)+'10,000 won';}
+
+/* --- 장면 1: 불량 검사 공장 --- */
+P.factory=function(host){var ct=ctrlOf(host);var ip=ct.querySelector('[name=prev]'),it=ct.querySelector('[name=thr]');var touched=false,p0=+ip.value,trapSeen=false;
+  var N=10000,MISS=50000,FALSE=5000,SH=2.2;
+  function stat(t,p){var rec=1-ncdf(t-SH),fpr=1-ncdf(t);var tp=p*rec,fp=(1-p)*fpr;return {rec:rec,fpr:fpr,prec:tp+fp>0?tp/(tp+fp):0,acc:p*rec+(1-p)*(1-fpr),cost:N*(p*(1-rec)*MISS+(1-p)*fpr*FALSE),flag:N*(tp+fp)};}
+  [ip,it].forEach(function(i){i.addEventListener('input',function(){touched=true;draw();});});
+  function draw(){var p=+ip.value/100,t=+it.value;var S=stat(t,p);var ts=[],cs=[],best={c:Infinity},bestAcc=0;for(var x=-1;x<=5.0001;x+=0.05){var q=stat(x,p);ts.push(x);cs.push(q.cost/10000);if(q.cost<best.c)best={c:q.cost,t:x};if(q.acc>bestAcc)bestAcc=q.acc;}
+    var g1=panelOf(host).querySelector('.g1'),g2=panelOf(host).querySelector('.g2');var xs=[],ya=[],yb=[];for(x=-3;x<=6;x+=0.1){xs.push(x);ya.push(nPdf(x));yb.push(nPdf(x-SH));}
+    lineChart(g1,{x0:-3,x1:6,y0:0,y1:0.45,xl:'Inspection score',yl:'Distribution shape',ticks:[-2,0,2,4],series:[{xs:xs,ys:ya,c:C.teal,label:'Good parts'},{xs:xs,ys:yb,c:C.red,label:'Defective parts'}],vlines:[[t,C.navy,'','Threshold']]});
+    lineChart(g2,{x0:-1,x1:5,y0:0,y1:Math.max.apply(0,cs.slice(10)),xl:'Threshold',yl:'Daily loss (10,000 won)',ticks:[0,1,2,3,4],series:[{xs:ts,ys:cs,c:C.orange}],vlines:[[best.t,C.green,'4 4','Minimum',0],[t,C.navy,'','My choice',14]]});
+    board(host,[['Precision (alarms that are real defects)',fmt(100*S.prec,1)+'%',S.prec>=0.5],['Recall (share of defects caught)',fmt(100*S.rec,1)+'%',S.rec>=0.8],['Accuracy',fmt(100*S.acc,2)+'%',true],['Daily loss',won(S.cost),S.cost<=best.c*1.02]]);
+    var near=S.cost<=best.c*1.02;
+    says(host,[['haru','e07','Out of '+N.toLocaleString()+'Out of '+Math.round(S.flag)+', about '+Math.round(N*p*(1-S.rec))+'. Loss is '+won(S.cost)+'; at its lowest it is '+won(best.c)+'.'],
+      ['fruitfly','e09',S.acc>=bestAcc-0.0005&&!near?'Accuracy is highest, so why is the loss this big? One missed defect costs 50,000 KRW!':'Change the defect rate. Would the same threshold still be best?'],
+      ['jupanbot','e16','The threshold with the highest accuracy is always the right answer!'],
+      ['doctor',near?'e10':'e08',near?'Good. Under these plant conditions, this is the point of lowest loss.':'Set the threshold not by accuracy but by "which mistake is more expensive."']]);
+    if(!touched)return;if(S.acc>=bestAcc-0.0005&&S.cost>best.c*1.1)trapSeen=true;if(near)mission(host,0);if(trapSeen)mission(host,1);if(Math.abs(+ip.value-p0)>=1&&near)mission(host,2);}
+  draw();};
+
+/* --- 장면 2: 콜센터 --- */
+P.callcenter=function(host){var ct=ctrlOf(host);var il=ct.querySelector('[name=lam]'),ic=ct.querySelector('[name=agents]');var touched=false,l0=+il.value,trapSeen=false;var PER=3,WAGE=20000,LOST=15000;
+  function pmf(k,l){return Math.exp(-l+k*Math.log(l)-lfact(k));}
+  function stat(c,l){var cap=PER*c,miss=0,serv=0;for(var k=0;k<=80;k++){var q=pmf(k,l);if(k<=cap)serv+=q;else miss+=(k-cap)*q;}return {miss:miss,serv:serv,cost:WAGE*c+LOST*miss};}
+  [il,ic].forEach(function(i){i.addEventListener('input',function(){touched=true;draw();});});
+  function draw(){var l=+il.value,c=+ic.value;var S=stat(c,l);var cs=[],xs=[],best={c:Infinity};for(var a=1;a<=15;a++){var q=stat(a,l);xs.push(a);cs.push(q.cost/10000);if(q.cost<best.c)best={c:q.cost,a:a};}
+    var bars=[];for(var k=0;k<=40;k++)bars.push([k,pmf(k,l),k<=PER*c?'#cfe9e5':'#f6c9c6']);
+    lineChart(panelOf(host).querySelector('.g1'),{x0:-1,x1:41,y0:0,y1:Math.max.apply(0,bars.map(function(b){return b[1];}))*1.15,xl:'Calls in an hour',yl:'Probability',ticks:[0,10,20,30,40],bars:bars,vlines:[[PER*c+0.5,C.navy,'','Handling capacity']]});
+    lineChart(panelOf(host).querySelector('.g2'),{x0:1,x1:15,y0:0,y1:Math.max.apply(0,cs),xl:'Number of agents',yl:'Cost per hour (10,000 won)',ticks:[2,4,6,8,10,12,14],series:[{xs:xs,ys:cs,c:C.orange}],dots:[[c,S.cost/10000,'navy']],vlines:[[best.a,C.green,'4 4','Minimum']]});
+    var near=S.cost<=best.c*1.001;var naive=Math.ceil(l/PER);
+    board(host,[['Missed calls (per hour)',fmt(S.miss,1)+'calls',S.miss<1],['Service level (chance of answering all)',fmt(100*S.serv,1)+'%',S.serv>=0.8],['Agents',c+'people',true],['Hourly cost',won(S.cost),near]]);
+    says(host,[['haru','e07','Average '+l+'calls, with '+c+'staff: about '+fmt(S.miss,1)+'calls, cost '+won(S.cost)+'; at its cheapest it is '+best.a+'agents, '+won(best.c)+'.'],
+      ['fruitfly','e09',c===naive&&S.serv<0.85?'You staffed only for the average. Isn\'t the call volume above average close to half the time?':'The red part of the bar chart is the overflow. Look at the tail.'],
+      ['jupanbot','e16','Average '+l+'calls ÷ 3 calls = '+naive+'agents! Done calculating!'],
+      ['doctor',near?'e10':'e08',near?'Good. This choice looks at the tail of the distribution, not just the average.':'A Poisson distribution spreads around its average. Put the spread into the cost too.']]);
+    if(!touched)return;if(c===naive&&S.serv<0.85)trapSeen=true;if(near)mission(host,0);if(trapSeen)mission(host,1);if(Math.abs(l-l0)>=3&&near)mission(host,2);}
+  draw();};
+
+/* --- 장면 3: 광고 예산 분석 (겹치는 특성과 릿지) --- */
+P.ads=function(host){var ct=ctrlOf(host);var ir=ct.querySelector('[name=rho]'),ik=ct.querySelector('[name=lam]');var touched=false,r0=+ir.value,trapSeen=false;var NT=25,NV=15,B1=3,B2=2;
+  function data(rho){var R=rng(2026),X=[],y=[];for(var i=0;i<NT+NV;i++){var a=gauss(R),z=gauss(R),b=rho*a+Math.sqrt(1-rho*rho)*z;X.push([a,b]);y.push(B1*a+B2*b+2.5*gauss(R));}return {X:X,y:y};}
+  function fit(D,lam){var s11=0,s12=0,s22=0,s1y=0,s2y=0,my=0,m1=0,m2=0;for(var i=0;i<NT;i++){m1+=D.X[i][0];m2+=D.X[i][1];my+=D.y[i];}m1/=NT;m2/=NT;my/=NT;
+    for(i=0;i<NT;i++){var a=D.X[i][0]-m1,b=D.X[i][1]-m2,c=D.y[i]-my;s11+=a*a;s12+=a*b;s22+=b*b;s1y+=a*c;s2y+=b*c;}var A=s11+lam,Bm=s12,Cm=s22+lam,det=A*Cm-Bm*Bm;var w1=(Cm*s1y-Bm*s2y)/det,w2=(A*s2y-Bm*s1y)/det;
+    function rm(lo,hi){var e=0;for(var j=lo;j<hi;j++){var pr=my+w1*(D.X[j][0]-m1)+w2*(D.X[j][1]-m2);e+=(pr-D.y[j])*(pr-D.y[j]);}return Math.sqrt(e/(hi-lo));}return {w1:w1,w2:w2,tr:rm(0,NT),va:rm(NT,NT+NV)};}
+  [ir,ik].forEach(function(i){i.addEventListener('input',function(){touched=true;draw();});});
+  function draw(){var rho=+ir.value,lam=+ik.value;var D=data(rho);var S=fit(D,lam);var ls=[],w1s=[],w2s=[],vs=[],best={v:Infinity};for(var k=0;k<=40.0001;k+=0.5){var q=fit(D,k);ls.push(k);w1s.push(q.w1);w2s.push(q.w2);vs.push(q.va);if(q.va<best.v)best={v:q.va,k:k};}
+    var lo=Math.min(-1,Math.min.apply(0,w1s.concat(w2s))),hi=Math.max(5,Math.max.apply(0,w1s.concat(w2s)));
+    lineChart(panelOf(host).querySelector('.g1'),{x0:0,x1:40,y0:lo,y1:hi,xl:'λ (ridge)',yl:'Coefficient',ticks:[0,10,20,30,40],series:[{xs:ls,ys:w1s,c:C.blue,label:'TV'},{xs:ls,ys:w2s,c:C.green,label:'Online'},{xs:[0,40],ys:[B1,B1],c:C.blue,dash:'3 4'},{xs:[0,40],ys:[B2,B2],c:C.green,dash:'3 4'}],vlines:[[lam,C.navy,'','My λ']]});
+    lineChart(panelOf(host).querySelector('.g2'),{x0:0,x1:40,y0:Math.min.apply(0,vs)*0.95,y1:Math.max.apply(0,vs)*1.03,xl:'λ (ridge)',yl:'Validation error',ticks:[0,10,20,30,40],series:[{xs:ls,ys:vs,c:C.orange}],dots:[[lam,S.va,'navy']],vlines:[[best.k,C.green,'4 4','Minimum']]});
+    var near=S.va<=best.v*1.01,off=Math.max(Math.abs(S.w1-B1),Math.abs(S.w2-B2));
+    board(host,[['TV coefficient (true 3)',fmt(S.w1,2),Math.abs(S.w1-B1)<1],['Online coefficient (true 2)',fmt(S.w2,2),Math.abs(S.w2-B2)<1],['Training error',fmt(S.tr,2),true],['Validation error',fmt(S.va,2),near]]);
+    says(host,[['haru','e07','At overlap (correlation) '+rho+', λ = '+lam+', the validation error '+fmt(S.va,2)+'; it is smallest at λ = '+best.k+', '+fmt(best.v,2)+'.'],
+      ['fruitfly','e09',off>1?'The coefficients strayed far from the true values (3 and 2). When two channels move together, it\'s hard to tell which one actually lifted sales.':'Raise the overlap to 0.99 and set λ to 0.'],
+      ['jupanbot','e16','Isn\'t λ = 0, which has the smallest training error, the best?'],
+      ['doctor',near?'e10':'e08',near?'Good. Choose λ by validation error, not training error.':'A coefficient that fits only the training data will be wrong next quarter. Look at the validation error.']]);
+    if(!touched)return;if(lam===0&&rho>=0.95&&off>1)trapSeen=true;if(near&&lam>0)mission(host,0);if(trapSeen)mission(host,1);if(rho<=0.5&&Math.abs(rho-r0)>=0.3&&near)mission(host,2);}
+  draw();};
+
+/* --- 탭 --- */
+function tabs(){document.querySelectorAll('.ctrlset input[type=range]').forEach(function(i){var o=document.createElement('b');o.className='tn';o.style.cssText='display:inline;min-width:3em';o.textContent=i.value;i.after(o);i.addEventListener('input',function(){o.textContent=i.value;});});var bs=document.querySelectorAll('.ptabs button'),ps=document.querySelectorAll('.scene');function go(id){ps.forEach(function(p){p.hidden=p.id!==id;});bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===id);});}
+  bs.forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-tab');go(id);try{history.replaceState(null,'','#'+id);}catch(e){}});});
+  var h=(location.hash||'').slice(1);go(document.getElementById(h)&&document.getElementById(h).classList.contains('scene')?h:ps[0].id);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tabs);else tabs();
+
+/* ===== 퀴즈 ===== */
+function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+(OK?OK.innerHTML:q.getAttribute('data-ok')):'❌ '+(NO?NO.innerHTML:q.getAttribute('data-no'));});});}
+
+/* ===== 지식 색인·꾸러미 ===== */
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
+  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';
+  var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Find a concept (e.g. matrix, Bayes, gradient descent)';inp.setAttribute('aria-label','Search the knowledge index');
+  var TY={Concept:'Concept',Method:'Method',Analogy:'Analogy',Application:'Use',OpenQuestion:'Open questions'};
+  var LG=(document.documentElement.lang||'ko').slice(0,2);function L_(o){return o?(o[LG]||o.en||o.ko||''):'';}
+  K.nodes.forEach(function(n){if(n.desc&&!n.definition)n.definition={ko:n.desc};});
+  function render(){var q=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !q||(L_(n.label)+' '+n.label.en+' '+n.label.ko+' '+L_(n.definition)).toLowerCase().indexOf(q)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?L_(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+L_(n.label)+'</b><span class="muted">'+(LG==='en'?'':n.label.en)+'</span><div>'+L_(n.definition)+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Neighbors: '+nb.join(', ')+'</div>':'')+'<a href="'+(n.page?n.page+'.html':'')+n.anchor+'">Go to explanation →</a></div>';}).join('');}
+  inp.addEventListener('input',render);render();
+  var ex=document.getElementById('export-mount');if(!ex)return;
+  ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
+  function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+  var base=K.page;var refs=JSON.parse((document.getElementById('refs-csl')||{textContent:'[]'}).textContent);
+  ex.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var x=b.getAttribute('data-x');
+    if(x==='json')dl(base+'.kg.json',JSON.stringify(K,null,2),'application/json');
+    if(x==='ld')dl(base+'.jsonld',document.getElementById('kg-ld').textContent,'application/ld+json');
+    if(x==='ttl'){var t='@prefix lab: <urn:lab:> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n';
+      K.nodes.forEach(function(n){t+='<urn:'+n.id+'> a lab:'+n.type+' ;\n  skos:prefLabel "'+n.label.ko+'"@ko , "'+n.label.en+'"@en ;\n  rdfs:comment "'+L_(n.definition).replace(/"/g,'\\"')+'"@ko .\n\n';});
+      K.edges.forEach(function(e){t+='<urn:'+e.s+'> lab:'+e.p+' <urn:'+e.o+'> .\n';});dl(base+'.ttl',t,'text/turtle');}
+    if(x==='csv'){var c='id,type,label_ko,label_en,anchor\n'+K.nodes.map(function(n){return [n.id,n.type,n.label.ko,n.label.en,(n.page||base)+'.html'+n.anchor].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+      c+='\n\nsource,relation,target\n'+K.edges.map(function(e){return [e.s,e.p,e.o].join(',');}).join('\n');dl(base+'.csv',c,'text/csv');}
+    if(x==='bib')dl(base+'.bib',refs.map(function(r){return '@misc{'+r.id+',\n  title = {'+r.title+'},\n  author = {'+r.author[0].literal+'},\n  howpublished = {'+(r.note||'')+'},\n  note = {accessed '+r.accessed['date-parts'][0].join('-')+'}\n}';}).join('\n\n'));
+    if(x==='ris')dl(base+'.ris',refs.map(function(r){return 'TY  - GEN\nTI  - '+r.title+'\nAU  - '+r.author[0].literal+'\nN1  - '+(r.note||'')+'\nER  - ';}).join('\n'));});});}
+
+
+/* ===== 대결 (6장) ===== */
+function duels(){document.querySelectorAll('.duel').forEach(function(d){var cfg=JSON.parse(d.querySelector('.duel-cfg').textContent);var key=d.getAttribute('data-duel');var guess=null;
+  var res=d.querySelector('.duel-res'),imgs=d.querySelectorAll('.duel-head img');var base=[].map.call(imgs,function(i){return i.getAttribute('src');});
+  d.querySelectorAll('[data-guess]').forEach(function(b){b.addEventListener('click',function(){guess=b.getAttribute('data-guess');d.querySelectorAll('[data-guess]').forEach(function(x){x.classList.toggle('on',x===b);});});});
+  d.querySelector('[data-act=show]').addEventListener('click',function(){var r=DUELCALC[key]();var lv=r.l,rv=r.r;var lw=isFinite(lv)?lv:Infinity,rw=isFinite(rv)?rv:Infinity;var leftWins=lw<rw;
+    var mx=Math.max(isFinite(lv)?lv:0,isFinite(rv)?rv:0)||1;function bar(name,v){return '<div class="bar"><div>'+name+'</div><i style="width:'+(isFinite(v)?Math.max(6,100*v/mx):100)+'%;'+(isFinite(v)?'':'background:var(--red)')+'"></i><b>'+(isFinite(v)?fmt(v,r.d)+r.unit:'Divergence')+'</b><div class="hint">'+r.what+'</div></div>';}
+    d.querySelector('.bars').innerHTML=bar(cfg.lname,lv)+bar(cfg.rname,rv);
+    var g=guess?(((guess==='L')===leftWins)?' Your guess before was right!':' That\'s a different result from your guess.'):'';
+    d.querySelector('.say-haru').textContent=cfg.lname+' '+(isFinite(lv)?fmt(lv,r.d)+r.unit:'Divergence (the numbers blow up)')+', '+cfg.rname+' '+(isFinite(rv)?fmt(rv,r.d)+r.unit:'Divergence (the numbers blow up)')+'.'+g;
+    var who={F:'Fruit Fly wins.',R:'AbaBot wins.',M:'This round goes to Moa.'}[cfg.win];d.querySelector('.say-doc').textContent=cfg.lesson+'. '+who;
+    imgs[0].setAttribute('src',base[0].replace(/_e\d+\./,leftWins?'_e16.':'_e14.'));imgs[1].setAttribute('src',base[1].replace(/_e\d+\./,leftWins?'_e14.':'_e16.'));res.hidden=false;});
+  d.querySelector('[data-act=close]').addEventListener('click',function(){res.hidden=true;guess=null;d.querySelectorAll('[data-guess]').forEach(function(x){x.classList.remove('on');});imgs.forEach(function(im,i){im.setAttribute('src',base[i]);});});});}
+
+/* ===== 용어 말풍선(11-2)과 도우미(11-4) ===== */
+function terms(){var el=document.getElementById('terms');if(!el)return;var T=JSON.parse(el.textContent),keys=Object.keys(T).sort(function(a,b){return b.length-a.length;});
+  var tip=document.createElement('div');tip.id='termtip';tip.hidden=true;document.body.appendChild(tip);
+  document.querySelectorAll('section').forEach(function(sec){if(sec.id==='kg'||sec.id==='export')return;var done={};
+    var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||p.closest('button,h1,h2,h3,h4,nav,svg,.panel,.quiz,summary,script,.term,.fx,.formula-live,.mat,a'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+    var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(function(n){keys.forEach(function(k){if(done[k]||!n.parentNode)return;var i=n.nodeValue.indexOf(k);if(i<0)return;done[k]=1;
+      var after=n.splitText(i);after.splitText(k.length);var sp=document.createElement('span');sp.className='term';sp.setAttribute('tabindex','0');sp.setAttribute('data-t',T[k]);sp.setAttribute('data-auto','1');sp.textContent=k;after.parentNode.replaceChild(sp,after);n=sp.nextSibling||n;});});});
+  function show(e){var t=e.target.closest('.term');if(!t||document.body.classList.contains('terms-off'))return;tip.textContent=t.textContent+' — '+t.getAttribute('data-t');tip.hidden=false;var r=t.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(window.innerWidth-290,r.left))+'px';tip.style.top=(r.bottom+6)+'px';}
+  function hide(){tip.hidden=true;}
+  document.addEventListener('mouseover',show);document.addEventListener('focusin',show);document.addEventListener('click',function(e){if(e.target.closest('.term'))show(e);else hide();});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('.term'))hide();});window.addEventListener('scroll',hide,{passive:true});document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  var h=document.createElement('div');h.id='helper';h.setAttribute('aria-live','polite');document.body.appendChild(h);var off=false;
+  function upd(){var d=document.documentElement,pc=Math.round(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight));var N=document.querySelectorAll('.quiz').length,ok=document.querySelectorAll('.quiz button.ok').length;
+    h.innerHTML='Read '+pc+'% · Quiz '+ok+'/'+N+'<button type="button">Underline: '+(off?'Off':'Key')+'</button>';h.querySelector('button').onclick=function(){off=!off;document.body.classList.toggle('terms-off',off);upd();};}
+  window.addEventListener('scroll',upd,{passive:true});document.addEventListener('click',function(){setTimeout(upd,0);});upd();}
+
+function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){var k=h.getAttribute('data-panel');if(P[k]){try{P[k](h);}catch(e){if(window.console)console.error(k,e);}}});
+  document.querySelectorAll('.quiz').forEach(quiz);kg();restoreStars();duels();terms();
+  var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
